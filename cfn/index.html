@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Channel Forty Nine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Brand tokens: charcoal #1A1A1A, scarlet #AA0000, gold #B3995D */
+  :root {
+    --bg: #ECEAE6;
+    --ink: #1A1A1A;
+    --muted: #5A5650;
+    --line: #CFCAC2;
+    --scarlet: #AA0000;
+    --gold: #B3995D;
+    --ticket: #1A1A1A;
+    --ticket-ink: #F4F1EC;
+    --row-hover: #E2DED7;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1A1A1A;
+      --ink: #F4F1EC;
+      --muted: #A39E95;
+      --line: #34312D;
+      --ticket: #AA0000;
+      --ticket-ink: #FFFFFF;
+      --row-hover: #242220;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1A1A1A;
+    --ink: #F4F1EC;
+    --muted: #A39E95;
+    --line: #34312D;
+    --ticket: #AA0000;
+    --ticket-ink: #FFFFFF;
+    --row-hover: #242220;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  .handle {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+  .handle span { color: var(--gold); }
+  h1 {
+    font-family: "Archivo Black", "Arial Black", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
+  h1 .stripe {
+    display: block;
+    height: 0.18em;
+    width: 3.2em;
+    margin-top: 0.35em;
+    background: linear-gradient(90deg, var(--scarlet) 0 70%, var(--gold) 70% 100%);
+  }
+  .sub {
+    color: var(--muted);
+    margin: 0 0 2rem;
+    max-width: 32ch;
+  }
+
+  /* The ticket: the one bold element on the page */
+  .ticket {
+    --notch: 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    background: var(--ticket);
+    color: var(--ticket-ink);
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at calc(100% - 7.5rem) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - 7.5rem) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+            mask:
+      radial-gradient(circle var(--notch) at calc(100% - 7.5rem) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - 7.5rem) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    transition: transform 0.15s ease;
+  }
+  .ticket:hover { transform: translateY(-2px); }
+  .ticket:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  .ticket-main { padding: 1.25rem 1.25rem 1.25rem 1.4rem; }
+  .admit {
+    font-family: "Archivo Black", "Arial Black", sans-serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin: 0 0 0.4rem;
+  }
+  .ticket h2 {
+    font-family: "Archivo Black", "Arial Black", sans-serif;
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: 1.05;
+    margin: 0 0 0.5rem;
+  }
+  .ticket p.desc { margin: 0 0 0.9rem; font-size: 0.93rem; opacity: 0.88; }
+  .seat { display: flex; gap: 1.1rem; font-size: 0.78rem; opacity: 0.7; }
+  .seat b { display: block; font-size: 1rem; opacity: 1; font-weight: 700; }
+  .stub {
+    width: 7.5rem;
+    border-left: 2px dashed color-mix(in srgb, var(--ticket-ink) 35%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    font-family: "Archivo Black", "Arial Black", sans-serif;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  .ticket.is-off { opacity: 0.55; pointer-events: none; }
+
+  /* Link rows: quiet on purpose */
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.row:hover { background: var(--row-hover); }
+  a.row:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .row-title { font-weight: 700; font-size: 1.05rem; }
+  .row-desc { color: var(--muted); font-size: 0.9rem; }
+  .tag {
+    flex: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--scarlet);
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tag { color: var(--gold); }
+  }
+  :root[data-theme="dark"] .tag { color: var(--gold); }
+  .row.is-off .row-title { color: var(--muted); }
+
+  footer {
+    margin-top: 2.5rem;
+    font-family: "Archivo Black", "Arial Black", sans-serif;
+    font-size: 1.1rem;
+    color: var(--scarlet);
+  }
+  @media (prefers-reduced-motion: reduce) { .ticket { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="handle"><span>@</span>channel_forty_nine</p>
+  <h1>A 44-year-old Niners fan in Cowboys country.<span class="stripe" aria-hidden="true"></span></h1>
+  <p class="sub">49ers takes with receipts. Austin, Texas.</p>
+
+  <a class="ticket" id="ticket" href="#">
+    <div class="ticket-main">
+      <p class="admit">Admit 1</p>
+      <h2>The Faithful Report</h2>
+      <p class="desc">Free 49ers newsletter. What happened, what it means, and the receipts.</p>
+      <div class="seat">
+        <span>Sec<b>49</b></span>
+        <span>Row<b>1</b></span>
+        <span>Price<b>$0</b></span>
+      </div>
+    </div>
+    <div class="stub" id="ticket-stub">Subscribe free</div>
+  </a>
+
+  <ul id="links"></ul>
+
+  <footer>FTTB</footer>
+</main>
+
+<script>
+  // Edit links here. Leave a url empty and the row shows as "Soon" instead of breaking.
+  const NEWSLETTER_URL = "";
+
+  const LINKS = [
+    { title: "The Receipts Sheet", desc: "Free printable. Log your 2026 calls and check them in January.", url: "", tag: "Free" },
+    { title: "Cowboys Country Field Guide", desc: "How to be a Niners fan in Texas and keep most of your friends.", url: "", tag: "Free" },
+    { title: "Game day cheat sheet", desc: "1 page before every game. 3 things to watch and your calls.", url: "", tag: "Weekly" },
+    { title: "2026 schedule wallpaper", desc: "Every game on your lock screen, in Central time.", url: "", tag: "Free" },
+    { title: "Cowboys Excuse Generator", desc: "JC's Lab app #001. Tap once, get an excuse a Cowboys fan would actually use.", url: "excuse-generator/", tag: "App" },
+  { title: "Follow on Threads", desc: "Daily Niners takes and the replies that start fights.", url: "https://www.threads.com/@channel_forty_nine", tag: "Threads" },
+  { title: "Watch on YouTube", desc: "Every Reel, also on Shorts.", url: "" },
+    { title: "Brand partnerships", desc: "Email me about working together.", url: "" }
+  ];
+
+  const ticket = document.getElementById("ticket");
+  if (NEWSLETTER_URL) {
+    ticket.href = NEWSLETTER_URL;
+  } else {
+    ticket.classList.add("is-off");
+    ticket.removeAttribute("href");
+    document.getElementById("ticket-stub").textContent = "Opening soon";
+  }
+
+  const list = document.getElementById("links");
+  LINKS.forEach(function (l) {
+    const li = document.createElement("li");
+    const el = document.createElement(l.url ? "a" : "div");
+    el.className = "row" + (l.url ? "" : " is-off");
+    if (l.url) {
+      el.href = l.url;
+      if (!l.url.startsWith("mailto:")) { el.target = "_blank"; el.rel = "noopener"; }
+    }
+    const text = document.createElement("div");
+    text.innerHTML = '<div class="row-title"></div><div class="row-desc"></div>';
+    text.children[0].textContent = l.title;
+    text.children[1].textContent = l.desc;
+    el.appendChild(text);
+    const tagText = l.url ? l.tag : "Soon";
+    if (tagText) {
+      const t = document.createElement("span");
+      t.className = "tag";
+      t.textContent = tagText;
+      el.appendChild(t);
+    }
+    li.appendChild(el);
+    list.appendChild(li);
+  });
+</script>
+</body>
+</html>

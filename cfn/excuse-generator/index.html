@@ -1,0 +1,315 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cowboys Excuse Generator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* Layout: one centered "excuse ticket" under a sticker headline, game-show button below, receipt-style stats strip */
+:root {
+  --char: #1A1A1A;
+  --char-2: #232220;
+  --char-3: #2E2C29;
+  --scarlet: #AA0000;
+  --scarlet-hi: #C81E1E;
+  --gold: #B3995D;
+  --gold-hi: #E9C46A;
+  --cream: #F2E6CE;
+  --muted: #A89E8C;
+  --display: "Alfa Slab One", "Rockwell", Georgia, serif;
+  --poster: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--char); }
+body {
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+  background-image:
+    radial-gradient(rgba(242,230,206,0.05) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+  min-height: 100%;
+}
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.plate {
+  font-family: var(--label); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 13px; color: var(--gold-hi); background: var(--char-2);
+  border: 2px solid var(--gold); border-radius: 999px; padding: 6px 14px;
+}
+.lab { font-family: var(--label); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.headline { text-align: center; padding-top: 6px; }
+.sticker {
+  font-family: var(--display);
+  font-size: clamp(44px, 11vw, 78px);
+  line-height: 0.95;
+  color: var(--cream);
+  transform: rotate(-3deg);
+  display: inline-block;
+  text-shadow:
+    3px 3px 0 var(--scarlet), -3px -3px 0 var(--scarlet), 3px -3px 0 var(--scarlet), -3px 3px 0 var(--scarlet),
+    0 4px 0 var(--scarlet), 4px 0 0 var(--scarlet), 0 -4px 0 var(--scarlet), -4px 0 0 var(--scarlet),
+    7px 8px 0 var(--gold), 6px 9px 0 var(--gold), 8px 7px 0 var(--gold);
+  text-wrap: balance;
+}
+.sub { margin-top: 18px; color: var(--muted); font-size: 15px; }
+.sub b { color: var(--gold-hi); font-weight: 600; }
+
+.ticket {
+  position: relative;
+  background: var(--char-2);
+  border: 3px solid var(--gold);
+  border-radius: 18px;
+  padding: 26px 22px 22px;
+  box-shadow: 0 0 0 6px var(--char), 0 0 0 8px var(--scarlet), 0 18px 40px rgba(0,0,0,0.5);
+  min-height: 250px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.ticket-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--label); font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--scarlet); color: var(--cream); padding: 4px 12px; border-radius: 6px;
+  transform: rotate(-2deg);
+}
+.num { font-family: var(--label); font-size: 14px; letter-spacing: 0.1em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.excuse {
+  font-family: var(--poster);
+  font-size: clamp(30px, 7.4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-wrap: balance;
+  min-height: 2.2em;
+}
+.excuse em { font-style: normal; color: var(--gold-hi); }
+.excuse.pop { animation: pop 380ms cubic-bezier(.2,1.4,.4,1); }
+@keyframes pop { 0% { transform: scale(.9) rotate(-1.5deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+
+.meter { display: flex; flex-direction: column; gap: 6px; }
+.meter-row { display: flex; justify-content: space-between; font-family: var(--label); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.meter-row b { color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.bar { height: 12px; background: var(--char-3); border-radius: 999px; overflow: hidden; border: 1px solid #3b3833; }
+.fill { height: 100%; width: 4%; background: linear-gradient(90deg, var(--scarlet), var(--gold-hi)); border-radius: 999px; transition: width 600ms ease; }
+
+.actions { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.go {
+  font-family: var(--display); font-size: clamp(22px, 5.6vw, 30px);
+  color: var(--cream); background: var(--scarlet);
+  border: 3px solid var(--gold); border-radius: 16px;
+  padding: 18px 16px 20px; cursor: pointer;
+  box-shadow: 0 6px 0 #6E0000, 0 10px 24px rgba(0,0,0,0.45);
+  transition: transform 90ms ease, box-shadow 90ms ease, background 150ms ease;
+}
+.go:hover { background: var(--scarlet-hi); }
+.go:active { transform: translateY(5px); box-shadow: 0 1px 0 #6E0000, 0 4px 10px rgba(0,0,0,0.4); }
+.go:focus-visible, .copy:focus-visible, .chip:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+.copy {
+  font-family: var(--label); font-weight: 700; font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: transparent; color: var(--gold-hi); border: 2px solid var(--gold); border-radius: 12px;
+  padding: 12px; cursor: pointer;
+}
+.copy:hover { background: var(--char-2); }
+.copied { text-align: center; font-family: var(--label); letter-spacing: 0.08em; color: var(--gold-hi); min-height: 1.4em; font-size: 15px; }
+
+.filters { display: flex; flex-direction: column; gap: 10px; }
+.filters .lab { text-align: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip {
+  font-family: var(--label); font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--char-2); color: var(--cream); border: 2px solid #4a463f; border-radius: 999px;
+  padding: 7px 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { border-color: var(--gold); color: var(--char); background: var(--gold-hi); }
+
+.receipt {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px;
+  border-top: 2px dashed #4a463f; padding-top: 18px;
+}
+.stat { text-align: center; }
+.stat .v { font-family: var(--poster); font-size: 30px; color: var(--gold-hi); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .k { font-family: var(--label); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+footer { text-align: center; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+footer .handle { font-family: var(--display); color: var(--cream); font-size: 18px; }
+footer .fine { font-size: 12px; opacity: 0.8; }
+
+@media (max-width: 420px) { .receipt { grid-template-columns: repeat(3, minmax(0,1fr)); } .stat .v { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .excuse.pop { animation: none; } .fill { transition: none; } .go { transition: none; } }
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="plate">JC's Lab · App #001</span>
+    <span class="lab">Built in Cowboys country</span>
+  </div>
+
+  <div class="headline">
+    <div class="sticker">COWBOYS<br>EXCUSE<br>GENERATOR</div>
+    <p class="sub">Your team lost again. Tap the button. Get an excuse. <b>Never accept reality.</b></p>
+  </div>
+
+  <section class="ticket" aria-live="polite">
+    <div class="ticket-head">
+      <span class="tag" id="tag">The Refs</span>
+      <span class="num" id="num">EXCUSE #014</span>
+    </div>
+    <div class="excuse" id="excuse">The refs had money on the <em>other team</em>. All seven of them.</div>
+    <div class="meter">
+      <div class="meter-row"><span>Believability</span><b id="believe">6%</b></div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="go" id="go" type="button">GIVE ME AN EXCUSE</button>
+    <button class="copy" id="copy" type="button">Copy it, post it</button>
+    <div class="copied" id="copied"></div>
+  </div>
+
+  <div class="filters">
+    <span class="lab">Blame something specific</span>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="receipt">
+    <div class="stat"><div class="v" id="s-total">0</div><div class="k">Excuses used</div></div>
+    <div class="stat"><div class="v" id="s-left">0</div><div class="k">Left in the tank</div></div>
+    <div class="stat"><div class="v">0%</div><div class="k">Accountability</div></div>
+  </div>
+
+  <footer>
+    <span class="handle">@channel_forty_nine</span>
+    <span>A Niners fan in Cowboys country builds weird stuff.</span>
+    <span class="fine">Parody. Not affiliated with any team or the NFL.</span>
+  </footer>
+</div>
+
+<script>
+const EXCUSES = [
+  ["The Refs", "The refs had money on the <em>other team</em>. All seven of them."],
+  ["The Refs", "That holding call was <em>disrespectful</em> and frankly a hate crime against my weekend."],
+  ["The Refs", "We would've won if they'd called it <em>both ways</em>. And also if we scored more."],
+  ["The Refs", "The replay booth was <em>clearly asleep</em>. Possibly on purpose."],
+  ["The Refs", "Every flag goes against us. It's been like that <em>since 1996</em>."],
+  ["Weather", "The sun was <em>in our eyes</em>. Inside the dome. Somehow."],
+  ["Weather", "It was too <em>windy</em>. Not on the field. In general. In my soul."],
+  ["Weather", "Our guys aren't built for weather <em>under 70 degrees</em>."],
+  ["Weather", "The grass was <em>too green</em>. Threw everybody off."],
+  ["The Schedule", "Short week. <em>Again</em>. The league hates us."],
+  ["The Schedule", "We played at 3:25. That's <em>nap time</em> in Texas."],
+  ["The Schedule", "Primetime pressure. Our guys are more of a <em>noon team</em>. In September. At home."],
+  ["The Schedule", "The schedule makers put the <em>hard teams</em> right where we had games."],
+  ["The Stars", "Mercury is in retrograde. You can't <em>run the ball</em> in retrograde."],
+  ["The Stars", "The kicker is a Gemini. <em>Two minds</em>. One missed field goal."],
+  ["The Stars", "Saturn returned to the <em>NFC East</em>. Nothing we could do."],
+  ["The Stars", "The moon was waxing and so was the <em>other team's offense</em>."],
+  ["The Stars", "Our horoscope said <em>avoid big decisions</em>. Somebody should've told the offensive coordinator."],
+  ["The Front Office", "We're building for <em>next year</em>. We've been building for next year since I was in high school."],
+  ["The Front Office", "We'll be fine once we <em>sign somebody</em>. Somebody good. Eventually."],
+  ["The Front Office", "We're one piece away. It's a <em>big piece</em>. It's most of the pieces."],
+  ["The Front Office", "The owner is a <em>genius</em> and you just don't understand the long game."],
+  ["Our Fans", "We're America's Team. Everybody <em>plays harder</em> against us. It's honestly a compliment."],
+  ["Our Fans", "The crowd was too quiet. <em>Half of them</em> were rooting for the other team."],
+  ["Our Fans", "My uncle said we'd win and he's <em>never wrong</em>. So really, it's a typo."],
+  ["Our Fans", "I didn't wear my <em>lucky jersey</em>. This one's on me. And the defense."],
+  ["The Opponent", "They got lucky. <em>Sixty minutes</em> of luck, but still."],
+  ["The Opponent", "They wanted it more. Which is <em>illegal</em> if you think about it."],
+  ["The Opponent", "Their quarterback was <em>playing out of his mind</em>. Rude."],
+  ["The Opponent", "That team's been <em>studying film</em>. Sounds like cheating to me."],
+  ["Classic", "Wait till <em>next year</em>."],
+  ["Classic", "It's a long season. We're <em>saving our wins</em> for later."],
+  ["Classic", "Honestly this loss <em>helps our draft pick</em>. Big brain move."],
+  ["Classic", "We were <em>up</em> at one point. That basically counts."],
+  ["Classic", "Stats don't tell the whole story. Especially <em>the score</em>."],
+  ["Classic", "Nobody remembers <em>regular season</em> games anyway. Or playoff games, apparently."]
+];
+
+const CATS = ["All", ...new Set(EXCUSES.map(e => e[0]))];
+let active = "All";
+let total = 0;
+let pool = [];
+let current = 0;
+
+const $ = id => document.getElementById(id);
+try { total = parseInt(localStorage.getItem("cfn-excuse-total") || "0", 10) || 0; } catch (e) {}
+
+function refill() {
+  pool = EXCUSES.map((e, i) => i).filter(i => active === "All" || EXCUSES[i][0] === active);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+}
+
+function show(i, animate) {
+  const [cat, text] = EXCUSES[i];
+  current = i;
+  $("tag").textContent = cat;
+  const el = $("excuse");
+  el.innerHTML = text;
+  if (animate) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  $("num").textContent = "EXCUSE #" + String(i + 1).padStart(3, "0");
+  const b = cat === "The Stars" ? 1 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 13);
+  $("believe").textContent = b + "%";
+  $("fill").style.width = Math.max(4, b) + "%";
+  $("s-left").textContent = pool.length;
+}
+
+function next() {
+  if (!pool.length) refill();
+  const i = pool.pop();
+  total++;
+  try { localStorage.setItem("cfn-excuse-total", String(total)); } catch (e) {}
+  $("s-total").textContent = total;
+  show(i, true);
+  $("copied").textContent = "";
+}
+
+function buildChips() {
+  const wrap = $("chips");
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = c;
+    b.setAttribute("aria-pressed", c === active ? "true" : "false");
+    b.addEventListener("click", () => {
+      active = c;
+      wrap.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.textContent === c ? "true" : "false"));
+      refill(); next();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+$("go").addEventListener("click", next);
+$("copy").addEventListener("click", () => {
+  const plain = EXCUSES[current][1].replace(/<[^>]+>/g, "");
+  const msg = "My official Cowboys excuse: \"" + plain + "\" 🤠 Believability: " + $("believe").textContent + " | Cowboys Excuse Generator by @channel_forty_nine";
+  const done = () => { $("copied").textContent = "Copied. Go ruin a Cowboys fan's day."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(done).catch(() => fallback(msg, done));
+  } else { fallback(msg, done); }
+});
+function fallback(msg, done) {
+  const ta = document.createElement("textarea");
+  ta.value = msg; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  if (ok) done(); else $("copied").textContent = msg;
+}
+
+buildChips();
+refill();
+const first = pool.pop();
+$("s-total").textContent = total;
+show(first, false);
+</script>
+
+</body></html>

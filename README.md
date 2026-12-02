@@ -1,2 +1,12 @@
 # jc-brands
-Pages for Channel Forty Nine and No Code Dad
+
+Public pages for JC's brands, hosted free on GitHub Pages.
+
+| Page | Folder | Live link |
+|---|---|---|
+| CFN link-in-bio | `cfn/` | https://hellyeehaw123-cell.github.io/jc-brands/cfn/ |
+| Cowboys Excuse Generator | `cfn/excuse-generator/` | https://hellyeehaw123-cell.github.io/jc-brands/cfn/excuse-generator/ |
+
+No Code Dad pages go in `nocodedad/` when they're built.
+
+To change a link on the CFN page, edit the `LINKS` list near the bottom of `cfn/index.html`. A link left empty shows as "Soon."

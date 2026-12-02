@@ -5,6 +5,7 @@ Public pages for JC's brands, hosted free on GitHub Pages.
 | Page | Folder | Live link |
 |---|---|---|
 | CFN link-in-bio | `cfn/` | https://hellyeehaw123-cell.github.io/jc-brands/cfn/ |
+| Playoff push cheat sheet | `cfn/playoff-push/` | https://hellyeehaw123-cell.github.io/jc-brands/cfn/playoff-push/ |
 | Cowboys Excuse Generator | `cfn/excuse-generator/` | https://hellyeehaw123-cell.github.io/jc-brands/cfn/excuse-generator/ |
 
 The newsletter ticket points to https://1stdowndad.substack.com/subscribe.
